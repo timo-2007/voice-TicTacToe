@@ -32,3 +32,10 @@ class Board:
             if line[0] != self.EMPTY and line.count(line[0]) == self.SIZE:
                 return line[0]
         return None
+    
+    def is_draw(self) -> bool:
+        """Checks for a draw"""
+        full = all(cell != self.EMPTY
+                   for row in self._cells for cell in row)
+        return full and self.check_winner() is None
+
