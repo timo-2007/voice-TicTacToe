@@ -10,3 +10,11 @@ class Board:
     def reset_board(self) -> None:
         """Reset the board"""
         self.cells = [[self.EMPTY] * self.SIZE] * self.SIZE
+
+    def is_cell_empty(self, row: int, col: int) -> bool:
+        """Returns true if cell is empty or false if cell is not empty"""
+        return self._cells[row][col] == self.EMPTY
+
+    def set_symbol(self, row: int, col: int, symbol: str) -> None:
+        """Sets a Symbol at given coordinates"""
+        self._cells[row][col] = symbol
