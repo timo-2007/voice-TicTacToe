@@ -1,3 +1,4 @@
+from typing import Optional
 class Board:
 
     SIZE = 3
@@ -18,3 +19,16 @@ class Board:
     def set_symbol(self, row: int, col: int, symbol: str) -> None:
         """Sets a Symbol at given coordinates"""
         self._cells[row][col] = symbol
+
+    def check_winner(self) -> Optional[str]:
+        """Determines a winner (if possible)"""
+        lines = []
+        for i in range(self.SIZE):
+            lines.append(self._cells[i])
+            lines.append([self._cells[r][i] for r in range(self.SIZE)])
+        lines.append([self._cells[i][i] for i in range(self.SIZE)])
+
+        for line in lines:
+            if line[0] != self.EMPTY and line.count(line[0]) == self.SIZE:
+                return line[0]
+        return None
