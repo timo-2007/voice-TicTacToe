@@ -1,4 +1,6 @@
 from typing import Optional
+
+
 class Board:
 
     SIZE = 3
@@ -6,11 +8,11 @@ class Board:
 
     def __init__(self) -> None:
         """Creates empty board"""
-        self.cells = [[self.EMPTY] * self.SIZE] * self.SIZE
+        self._cells = [[self.EMPTY] * self.SIZE] * self.SIZE
 
     def reset_board(self) -> None:
         """Reset the board"""
-        self.cells = [[self.EMPTY] * self.SIZE] * self.SIZE
+        self._cells = [[self.EMPTY] * self.SIZE] * self.SIZE
 
     def is_cell_empty(self, row: int, col: int) -> bool:
         """Returns true if cell is empty or false if cell is not empty"""
@@ -32,17 +34,15 @@ class Board:
             if line[0] != self.EMPTY and line.count(line[0]) == self.SIZE:
                 return line[0]
         return None
-    
+
     def is_draw(self) -> bool:
         """Checks for a draw"""
         full = all(cell != self.EMPTY
                    for row in self._cells for cell in row)
         return full and self.check_winner() is None
-    
+
     def __str__(self) -> str:
         """Returns the field as a string"""
         rows = [" | ".join(row) for row in self._cells]
         sep = "\n--+---+--\n"
         return sep.join(rows)
-
-
