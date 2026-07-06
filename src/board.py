@@ -2,6 +2,7 @@ from typing import Optional
 
 
 class Board:
+    """Manages the state of the 3x3 board"""
 
     SIZE = 3
     EMPTY = " "
