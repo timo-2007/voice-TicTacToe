@@ -38,4 +38,11 @@ class Board:
         full = all(cell != self.EMPTY
                    for row in self._cells for cell in row)
         return full and self.check_winner() is None
+    
+    def __str__(self) -> str:
+        """Returns the field as a string"""
+        rows = [" | ".join(row) for row in self._cells]
+        sep = "\n--+---+--\n"
+        return sep.join(rows)
+
 
