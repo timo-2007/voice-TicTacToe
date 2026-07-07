@@ -9,11 +9,12 @@ class Board:
 
     def __init__(self) -> None:
         """Creates empty board"""
-        self._cells = [[self.EMPTY] * self.SIZE] * self.SIZE
+        self.reset_board()
 
     def reset_board(self) -> None:
         """Reset the board"""
-        self._cells = [[self.EMPTY] * self.SIZE] * self.SIZE
+        self._cells = [[self.EMPTY] * self.SIZE
+                       for _ in range(self.SIZE)]
 
     def is_cell_empty(self, row: int, col: int) -> bool:
         """Returns true if cell is empty or false if cell is not empty"""
