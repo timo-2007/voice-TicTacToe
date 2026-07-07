@@ -7,7 +7,7 @@ from typing import Optional, Tuple
 _NUMBER_WORDS = {
     "eins": 1, "zwei": 2, "drei": 3,
     "vier": 4, "fünf": 5,  "sechs": 6,
-    "sieben": 7, "neun": 9
+    "sieben": 7, "acht": 8, "neun": 9
 }
 
 
@@ -18,7 +18,7 @@ class CommandParser:
 
     def _extract_position(self, text: str) -> Optional[int]:
         """Finds the first valid field numer 1-9 in the text"""
-        for token in re.findall(r"[a-zäöü]+|\d", text):
+        for token in re.findall(r"[a-zäöü]+|\d+", text):
             if token.isdigit():
                 number = int(token)
             else:
