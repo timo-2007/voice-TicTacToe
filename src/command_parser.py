@@ -26,3 +26,19 @@ class CommandParser:
             if 1 <= number <= 9:
                 return number
         return None
+    
+    def interpret_input(self, text: str) -> Optional[Tuple[int, int]]:
+        """Analyzes given text and extracts the needed row and column
+        :param text: the raw text recognized by the SpeechRecognizer 
+        :return: tuple (row, column) or None
+        """
+        if not text:
+            return None
+        
+        position = self._extract_position(text.lower())
+        if position is None:
+            return None
+        
+        row = (position - 1) // self.GRID_SIZE
+        col = (position - 1) % self.GRID_SIZE
+        return row, col
