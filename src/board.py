@@ -31,6 +31,8 @@ class Board:
             lines.append(self._cells[i])
             lines.append([self._cells[r][i] for r in range(self.SIZE)])
         lines.append([self._cells[i][i] for i in range(self.SIZE)])
+        lines.append([self._cells[i][self.SIZE - 1 - i]
+                      for i in range(self.SIZE)])
 
         for line in lines:
             if line[0] != self.EMPTY and line.count(line[0]) == self.SIZE:
