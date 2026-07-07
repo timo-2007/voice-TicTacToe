@@ -15,3 +15,7 @@ class Player:
         self.name = name
         self.symbol = symbol
         self.is_human = is_human
+
+    def __str__(self) -> str:
+        """Returns a readable description of the player"""
+        return f"{self.name} ({self.symbol})"
