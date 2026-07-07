@@ -43,3 +43,16 @@ def test_check_winner_second_diagonal():
     for i in range(Board.SIZE):
         board.set_symbol(i, Board.SIZE - 1 - i, "O")
     assert board.check_winner() == "O"
+
+def test_draw():
+    board = Board()
+    moves = [
+        (0, 0, "X"), (0, 1,"O"), (0, 2, "X"),
+        (1, 0, "X"), (1, 1, "O"), (1, 2, "O"),
+        (2, 0, "O"), (2, 1, "X"), (2, 2, "X"),
+    ]
+    for row, col, symbol in moves:
+        board.set_symbol(row, col, symbol)
+    assert board.check_winner() is None
+    assert board.is_draw()
+
