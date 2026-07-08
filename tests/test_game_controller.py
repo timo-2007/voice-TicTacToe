@@ -19,4 +19,11 @@ class ScriptedRecognizer:
         controller.start_game()
         output = capsys.readouterr().out
         assert "won" in output
-        
+
+    def test_controller_rejects_occupied_cell(capsys):
+        recognizer = ScriptedRecognizer(["1", "1", "5", "2", "9", "3"])
+        controller = GameController(recognizer, CommandParser())
+        controller.start_game()
+        output = capsys.readouterr().out
+        assert "Invalid input" in output
+        assert "won" in output

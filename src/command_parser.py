@@ -7,7 +7,10 @@ from typing import Optional, Tuple
 _NUMBER_WORDS = {
     "eins": 1, "zwei": 2, "drei": 3,
     "vier": 4, "fünf": 5,  "sechs": 6,
-    "sieben": 7, "acht": 8, "neun": 9
+    "sieben": 7, "acht": 8, "neun": 9,
+    "one": 1, "two": 2, "three": 3,
+    "four": 4, "five": 5, "six": 6,
+    "seven": 7, "eight": 8, "nine": 9
 }
 
 

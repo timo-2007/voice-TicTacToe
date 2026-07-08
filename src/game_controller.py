@@ -8,7 +8,7 @@ from src.game import Game
 from src.player import Player
 from src.speech_recognizer import SpeechRecognizer
 
-_QUIT_WORDS = {"beenden", "ende", "stopp", "stop"}
+_QUIT_WORDS = {"beenden", "ende", "stopp", "stop", "quit", "exit"}
 
 
 class GameController:
@@ -55,7 +55,7 @@ class GameController:
         self._game = Game(player_one, player_two)
         self._board.reset_board()
 
-        print("Willkommen beim sprachgesteuerten TicTacToe!!")
+        print("Welcome to voiced TicTacToe!")
         print(self._board)
 
         while True:
@@ -64,12 +64,12 @@ class GameController:
 
             text = self._recognizer.listen()
             if text.strip().lower() in _QUIT_WORDS:
-                print("Spiel ist vorbei.")
+                print("Game ended")
                 return
             
             move = self.validate_player_action(text)
             if move is None:
-                print("Bitte versuche es noch einmal")
+                print("Ivalid input, please try again")
                 continue
             
             row, col = move
