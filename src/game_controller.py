@@ -37,3 +37,13 @@ class GameController:
         if not self._board.is_cell_empty(row, col):
             return None
         return move
+    
+    def _finish_if_over(self, player: Player) -> bool:
+        """Checks for a win or a draw and reports the end"""
+        if self._board.check_winner() is not None:
+            print(f"{player} won!")
+            return True
+        if self._board.is_draw():
+            print("Draw!")
+            return True
+        return False
