@@ -22,11 +22,10 @@ class GameController:
         self._board = Board()
         self._game: Optional[Game] = None
 
-
     def validate_player_action(
             self, text: str) -> Optional[Tuple[int, int]]:
         """Validates the player's input before executing it
-        
+
         :param text: The recognized raw text of the voice input
         :return: a valid move (row, column) or None
         """
@@ -37,7 +36,7 @@ class GameController:
         if not self._board.is_cell_empty(row, col):
             return None
         return move
-    
+
     def _finish_if_over(self, player: Player) -> bool:
         """Checks for a win or a draw and reports the end"""
         if self._board.check_winner() is not None:
@@ -47,7 +46,7 @@ class GameController:
             print("Draw!")
             return True
         return False
-    
+
     def start_game(self) -> None:
         """Initializes and starts a new game"""
         player_one = Player("Player 1", "X")
@@ -66,12 +65,12 @@ class GameController:
             if text.strip().lower() in _QUIT_WORDS:
                 print("Game ended")
                 return
-            
+
             move = self.validate_player_action(text)
             if move is None:
                 print("Ivalid input, please try again")
                 continue
-            
+
             row, col = move
             self._board.set_symbol(row, col, player.symbol)
             print(self._board)

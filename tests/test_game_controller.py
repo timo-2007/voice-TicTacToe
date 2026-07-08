@@ -12,7 +12,7 @@ class ScriptedRecognizer:
 
     def listen(self):
         return self._moves.pop(0)
-    
+
     def test_controller_detects_win(capsys):
         recognizer = ScriptedRecognizer(["1", "1", "5", "2", "9", "3"])
         controller = GameController(recognizer, CommandParser())
