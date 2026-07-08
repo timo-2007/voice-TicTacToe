@@ -19,4 +19,20 @@ class SpeechRecognizer:
         self.use_voice = use_voice and sr is not None
         if self.use_voice:
             self._recognizer = sr.Recognizer()
-            
+
+    def listen(self) -> str:
+        """Records input and returns the recognized text"""
+        if not self.use_voice:
+            return input("Your move (1-9): ")
+        
+        with sr.Microphone() as source:
+            print("Say move")
+            audio = self._recognizer.listen(source)
+        try:
+            return self._recognizer.recognize_google(
+                audio, language=self.language)
+        except sr.UnknownValueError:
+            return ""
+        except sr.RequestError:
+            print("An error occured while trying to process input")
+            return ""
