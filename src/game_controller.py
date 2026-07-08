@@ -68,7 +68,7 @@ class GameController:
 
             move = self.validate_player_action(text)
             if move is None:
-                print("Ivalid input, please try again")
+                print("Invalid input, please try again")
                 continue
 
             row, col = move
