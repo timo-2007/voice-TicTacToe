@@ -47,3 +47,35 @@ class GameController:
             print("Draw!")
             return True
         return False
+    
+    def start_game(self) -> None:
+        """Initializes and starts a new game"""
+        player_one = Player("Player 1", "X")
+        player_two = Player("Player 2", "o")
+        self._game = Game(player_one, player_two)
+        self._board.reset_board()
+
+        print("Willkommen beim sprachgesteuerten TicTacToe!!")
+        print(self._board)
+
+        while True:
+            player = self._game.get_current_player()
+            print(f"\n{player} ist am Zug")
+
+            text = self._recognizer.listen()
+            if text.strip().lower() in _QUIT_WORDS:
+                print("Spiel ist vorbei.")
+                return
+            
+            move = self.validate_player_action(text)
+            if move is None:
+                print("Bitte versuche es noch einmal")
+                continue
+            
+            row, col = move
+            self._board.set_symbol(row, col, player.symbol)
+            print(self._board)
+
+            if self._finish_if_over(player):
+                return
+            self._game.next_turn()
