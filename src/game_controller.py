@@ -18,6 +18,22 @@ class GameController:
                  parser: Optional[CommandParser] = None) -> None:
         """Creates the controller with optional dependencies"""
         self._recognizer = recognizer or SpeechRecognizer()
-        self.parser = parser or CommandParser()
-        self.board = Board()
+        self._parser = parser or CommandParser()
+        self._board = Board()
         self._game: Optional[Game] = None
+
+
+    def validate_player_action(
+            self, text: str) -> Optional[Tuple[int, int]]:
+        """Validates the player's input before executing it
+        
+        :param text: The recognized raw text of the voice input
+        :return: a valid move (row, column) or None
+        """
+        move = self._parser.interpret_input(text)
+        if move is None:
+            return None
+        row, col = move
+        if not self._board.is_cell_empty(row, col):
+            return None
+        return move
