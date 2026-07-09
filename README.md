@@ -1,20 +1,20 @@
 # voice-TicTacToe
 
-Sprachgesteuertes TicTacToe - Prüfungsleistung für Fortgeschrittene Programmierung (Python).
+Voice controlled TicTacToe (Fortgeschrittene Programmierung).
 
-Das Spiel wird über Sprache gesteuert: Ein Spracherkennungsmodul nimmt die Eingabe auf, ein Parser wandelt sie in einen Spielzug um und ein zentraler Controller steuert den Ablauf.
+The game is controlled mainly by voice
 
-## Projektstruktur
+## Project structure
 
 ```
 src/
-    board.py                # Spielfelf-Logik
-    game.py                 # Spielerwechsel
-    game_controller.py      # zentrale Steuerung
-    player.py               # Spielerobjekt
-    speech_recognizer.py    # Spracheingabe
-    command_parser.py       # Befehlserkennung
-tests/                      # Unit- und Integrationtests
+    board.py                # Logic
+    game.py                 # Player control
+    game_controller.py      # Game control
+    player.py               # Player object
+    speech_recognizer.py    # Voice input
+    command_parser.py       # Command parsing
+tests/                      # Unit- & Integrationtests
 app.py                      # User Interface
 ```
 
@@ -25,3 +25,17 @@ python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+# How the game is played
+
+Fields are numbered from 1 to 9:
+
+```
+1 2 3
+4 5 6
+7 8 9
+```
+
+Say or type (if voice input fails) the number you want your next placement to be.
+The game can be stopped early by saying "quit" or "beenden".
+ 
