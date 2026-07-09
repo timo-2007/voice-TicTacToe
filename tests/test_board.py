@@ -57,3 +57,10 @@ def test_draw():
         board.set_symbol(row, col, symbol)
     assert board.check_winner() is None
     assert board.is_draw()
+
+def test_get_symbol():
+    board = Board()
+    board.set_symbol(0, 0, "X")
+    assert board.get_symbol(0, 0) == "X"
+    assert board.get_symbol(1, 1) == Board.EMPTY
+    
