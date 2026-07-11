@@ -18,4 +18,4 @@ class Player:
 
     def __str__(self) -> str:
         """Returns a readable description of the player"""
-        return f"{self.name} ({self.symbol})"
+        return f"{self.name} ({self.symbol.upper()})"
