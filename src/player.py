@@ -9,7 +9,7 @@ class Player:
         """Creates a player
 
         :param name: display name of the player
-        :param symbol: game symbol, "X" or "O" 
+        :param symbol: game symbol, "X" or "O"
         :param is_human: True
         """
         self.name = name

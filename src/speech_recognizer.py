@@ -5,6 +5,7 @@ try:
 except ImportError:
     sr = None
 
+
 class SpeechRecognizer:
     """Wraps the speech recognition and returns recognized text"""
 
@@ -12,7 +13,7 @@ class SpeechRecognizer:
                  use_voice: bool = True) -> None:
         """Initializes the speech recognition
 
-        :param language: language for recognition, e.g. "de-DE" 
+        :param language: language for recognition, e.g. "de-DE"
         :param use_voice: True for microphone, False for text input
         """
         self.language = language
@@ -24,7 +25,7 @@ class SpeechRecognizer:
         """Records input and returns the recognized text"""
         if not self.use_voice:
             return input("Your move (1-9): ")
-        
+
         with sr.Microphone() as source:
             print("Say move")
             audio = self._recognizer.listen(source)
