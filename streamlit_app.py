@@ -1,12 +1,14 @@
 """Streamlit UI for voice controlled TicTacToe"""
 
 import streamlit as st
+from streamlit_mic_recorder import speech_to_text
 
 from src.board import Board
+from src.command_parser import CommandParser
 from src.game import Game
 from src.player import Player
 
-_LABELS = {"x": "❌", "o": "⭕", Board.EMPTY: "⬛"}
+_LABELS = {"x": "❌", "o": "⭕", Board.EMPTY: " "}
 
 
 def new_game() -> None:
@@ -65,6 +67,23 @@ def render_board() -> None:
                 on_click=make_move, args=(row, col),
                 use_container_width=True)
 
+def render_voice_input() -> None:
+    """Records a spoken move and applies it via the command parser"""
+    text = speech_to_text(language="de", start_prompt="Speak move",
+                          stop_prompt="Stop", just_once=True,
+                          key="stt")
+    if not text:
+        return
+    move = CommandParser().interpret_input(text)
+    if move is None:
+        st.warning(f"'{text}' not understood")
+        return
+    row, col = move
+    if not st.session_state.board.is_cell_empty(row, col):
+        st.warning("Field already taken")
+        return
+    make_move(move[0], move[1])
+    st.rerun()
 
 def main() -> None:
     """Renders the whole Streamlit page"""
@@ -72,6 +91,7 @@ def main() -> None:
     ensure_state()
     render_status()
     render_board()
+    render_voice_input()
     st.button("New game", on_click=new_game)
 
 
