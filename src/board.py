@@ -19,6 +19,10 @@ class Board:
     def is_cell_empty(self, row: int, col: int) -> bool:
         """Returns true if cell is empty or false if cell is not empty"""
         return self._cells[row][col] == self.EMPTY
+    
+    def get_symbol(self, row: int, col: int) -> str:
+        """Returns the symbol at the given cell"""
+        return self._cells[row][col]
 
     def set_symbol(self, row: int, col: int, symbol: str) -> None:
         """Sets a Symbol at given coordinates"""
