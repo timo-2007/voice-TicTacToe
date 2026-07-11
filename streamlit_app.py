@@ -17,6 +17,7 @@ def new_game() -> None:
     st.session_state.game = Game(Player("Player 1", "x"),
                                  Player("Player 2", "o"))
     st.session_state.winner = None
+    st.session_state["stt_output"] = None
 
 
 def ensure_state() -> None:
@@ -67,31 +68,46 @@ def render_board() -> None:
                 on_click=make_move, args=(row, col),
                 use_container_width=True)
 
+
 def render_voice_input() -> None:
     """Records a spoken move and applies it via the command parser"""
     text = speech_to_text(language="de", start_prompt="Speak move",
                           stop_prompt="Stop", just_once=True,
                           key="stt")
-    if not text:
-        return
+    if text:
+        st.info(f"Heard: {text!r}")
+        apply_move_from_text(text)
+
+
+def apply_move_from_text(text: str) -> None:
+    """Parses text into a move and applies it if the field is free"""
     move = CommandParser().interpret_input(text)
     if move is None:
-        st.warning(f"'{text}' not understood")
+        st.warning(f"Could not read a field (1-9) from {text!r}."
+                   "Say 'Field <number> for better recognition")
         return
     row, col = move
     if not st.session_state.board.is_cell_empty(row, col):
         st.warning("Field already taken")
         return
-    make_move(move[0], move[1])
-    st.rerun()
+    make_move(row, col)
+
+
+def render_text_input() -> None:
+    """Text fallback: type a field number or word, e.g. 5"""
+    typed = st.chat_input("Feld eingeben")
+    if typed:
+        apply_move_from_text(typed)
+
 
 def main() -> None:
     """Renders the whole Streamlit page"""
     st.title("Voice TicTacToe")
     ensure_state()
+    render_voice_input()
+    render_text_input()
     render_status()
     render_board()
-    render_voice_input()
     st.button("New game", on_click=new_game)
 
 
