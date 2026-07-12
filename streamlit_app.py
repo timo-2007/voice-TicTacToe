@@ -9,7 +9,7 @@ from src.game import Game
 from src.player import Player
 
 _LABELS = {"x": "❌", "o": "⭕", Board.EMPTY: " "}
-
+_QUIT_WORDS = {"beenden", "ende", "stopp", "stop", "quit", "exit"}
 
 def new_game() -> None:
     """Resets board and game in the session state"""
@@ -81,6 +81,9 @@ def render_voice_input() -> None:
 
 def apply_move_from_text(text: str) -> None:
     """Parses text into a move and applies it if the field is free"""
+    if text.strip().lower() in _QUIT_WORDS:
+        new_game()
+        return
     move = CommandParser().interpret_input(text)
     if move is None:
         st.warning(f"Could not read a field (1-9) from {text!r}."
