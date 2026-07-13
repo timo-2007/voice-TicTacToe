@@ -20,18 +20,19 @@ app.py                      # User Interface
 
 ## Installation
 
+Get the code and install the dependencies. A virtual environment is
+recommended so the native dependency (PyAudio) stays isolated from your
+global Python.
+
 ```
+git clone https://github.com/timo-2007/voice-TicTacToe.git
+cd voice-TicTacToe
+
 python -m venv venv
-venv\Scripts\activate
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # macOS/Linux
+
 pip install -r requirements.txt
-```
-
-# How the game is played
-
-In order to start, run
-
-```
-python app.py
 ```
 
 Fields are numbered from 1 to 9:
@@ -42,17 +43,24 @@ Fields are numbered from 1 to 9:
 7 8 9
 ```
 
-Say or type (if voice input fails) the number you want your next placement to be.
-The game can be stopped early by saying "quit" or "beenden".
- 
+## How to run
 
- ## Graphical UI (Streamlit)
+There are two ways to play:
 
-Alternatively to the Console there is a web-sruface with clickable fields, voice input, and text input:
+### Option A: Graphical UI (Streamlit)
 
 ```
 streamlit run streamlit_app.py
 ```
 
-Click on a field, type a number (1-9) or record your voice to make your next move-
-Same logic as app.py, just with UI extension. 
+Opens a web page with a clickable board. Click a field, type a number
+(1-9) in the input box, or record your voice to make your move.
+
+### Option B: Console with voice (app.py)
+
+```
+python app.py
+```
+
+Say the number of the field you want to play. This option needs a
+working microphone. The game can be stopped early by saying "quit" or "beenden".
