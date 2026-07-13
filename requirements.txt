@@ -2,4 +2,4 @@ SpeechRecognition>=3.10
 PyAudio>=0.2.14
 pytest>=7.0
 streamlit>=1.30
-streamlit-mic-recorder>=0.08
+streamlit-mic-recorder>=0.0.8
